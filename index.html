@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>LuxStream</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3b82f6',
+            'primary-dark': '#2563eb',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+
+  <div id="app" class="app-shell mx-auto max-w-[430px] min-h-screen bg-white relative shadow-xl overflow-hidden">
+
+    <!-- ========== 精选首页 ========== -->
+    <section id="page-home" class="page active pb-24">
+      <header class="sticky top-0 z-20 bg-white px-4 pt-3 pb-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 bg-black rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <span class="text-lg font-bold text-gray-900 tracking-tight">LuxStream</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="p-1.5 text-gray-700" aria-label="搜索">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="头像" class="w-9 h-9 rounded-full object-cover ring-2 ring-gray-100">
+        </div>
+      </header>
+
+      <div class="px-4 space-y-5">
+        <!-- Hero -->
+        <div class="hero-card relative rounded-2xl overflow-hidden h-52 cursor-pointer" data-play="hero-home">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=500&fit=crop" alt="银翼时空" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-4">
+            <span class="inline-block bg-primary text-white text-xs font-medium px-2.5 py-1 rounded-md mb-2">本周最佳推荐</span>
+            <h2 class="text-white font-bold text-lg leading-snug mb-1.5">《银翼时空》：重新定义数字极简主义</h2>
+            <p class="text-white/80 text-xs flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              18.2万播放 · 4K 高清
+            </p>
+          </div>
+        </div>
+
+        <!-- Category pills -->
+        <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-0.5">
+          <button class="pill active shrink-0">精选</button>
+          <button class="pill shrink-0">电影</button>
+          <button class="pill shrink-0">纪录片</button>
+          <button class="pill shrink-0">短片</button>
+          <button class="pill shrink-0">艺术</button>
+          <button class="pill shrink-0">科技</button>
+        </div>
+
+        <!-- 今日发现 -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-gray-900">今日发现</h3>
+            <a href="#" class="text-sm text-primary font-medium">查看更多</a>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <article class="video-card cursor-pointer" data-play="discover-1">
+              <div class="thumb-wrap rounded-xl overflow-hidden relative aspect-[4/3]">
+                <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&h=300&fit=crop" alt="深蓝之境" class="w-full h-full object-cover">
+                <span class="duration-badge">12:45</span>
+              </div>
+              <h4 class="text-sm font-semibold text-gray-900 mt-2 line-clamp-2 leading-snug">深蓝之境：探索马里亚纳海沟的未知生命</h4>
+              <div class="flex items-center gap-1.5 mt-1.5">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" class="w-5 h-5 rounded-full object-cover" alt="">
+                <span class="text-xs text-gray-500 truncate">海洋频道</span>
+                <span class="text-xs text-gray-400 ml-auto">125万次</span>
+              </div>
+            </article>
+            <article class="video-card cursor-pointer" data-play="discover-2">
+              <div class="thumb-wrap rounded-xl overflow-hidden relative aspect-[4/3]">
+                <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=400&h=300&fit=crop" alt="极简建筑美学" class="w-full h-full object-cover">
+                <span class="duration-badge">08:20</span>
+              </div>
+              <h4 class="text-sm font-semibold text-gray-900 mt-2 line-clamp-2 leading-snug">极简建筑美学：北欧设计的灵魂</h4>
+              <div class="flex items-center gap-1.5 mt-1.5">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop&crop=face" class="w-5 h-5 rounded-full object-cover" alt="">
+                <span class="text-xs text-gray-500 truncate">设计实验室</span>
+                <span class="text-xs text-gray-400 ml-auto">89万次</span>
+              </div>
+            </article>
+            <article class="video-card cursor-pointer" data-play="discover-3">
+              <div class="thumb-wrap rounded-xl overflow-hidden relative aspect-[4/3]">
+                <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=400&h=300&fit=crop" alt="未来城市 2077" class="w-full h-full object-cover">
+                <span class="duration-badge">15:30</span>
+              </div>
+              <h4 class="text-sm font-semibold text-gray-900 mt-2 line-clamp-2 leading-snug">未来城市 2077：当霓虹灯照亮夜空</h4>
+              <div class="flex items-center gap-1.5 mt-1.5">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop&crop=face" class="w-5 h-5 rounded-full object-cover" alt="">
+                <span class="text-xs text-gray-500 truncate">科幻前沿</span>
+                <span class="text-xs text-gray-400 ml-auto">210万次</span>
+              </div>
+            </article>
+            <article class="video-card cursor-pointer" data-play="discover-4">
+              <div class="thumb-wrap rounded-xl overflow-hidden relative aspect-[4/3]">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=300&fit=crop" alt="格鲁吉亚旅行日记" class="w-full h-full object-cover">
+                <span class="duration-badge">22:10</span>
+              </div>
+              <h4 class="text-sm font-semibold text-gray-900 mt-2 line-clamp-2 leading-snug">格鲁吉亚旅行日记：高加索山脉的秘境</h4>
+              <div class="flex items-center gap-1.5 mt-1.5">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face" class="w-5 h-5 rounded-full object-cover" alt="">
+                <span class="text-xs text-gray-500 truncate">旅行家小王</span>
+                <span class="text-xs text-gray-400 ml-auto">56万次</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Premium Banner -->
+        <div class="premium-banner rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-primary font-bold text-sm">LuxStream Premium</p>
+            <p class="text-xs text-gray-600 mt-1 leading-relaxed">解锁 8K 画质与全景音效体验，即刻加入会员</p>
+          </div>
+          <button class="shrink-0 bg-primary text-white text-xs font-semibold px-4 py-2 rounded-xl">了解更多</button>
+        </div>
+
+        <!-- 为你推荐 -->
+        <div>
+          <h3 class="text-base font-bold text-gray-900 mb-3">为你推荐</h3>
+          <article class="recommend-card cursor-pointer rounded-2xl overflow-hidden border border-gray-100 shadow-sm" data-play="recommend-1">
+            <div class="relative aspect-video">
+              <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=450&fit=crop" alt="生命律动" class="w-full h-full object-cover">
+              <span class="duration-badge">24:00</span>
+              <button class="absolute bottom-3 right-3 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center shadow" onclick="event.stopPropagation()">
+                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="p-3 flex gap-3">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=face" class="w-10 h-10 rounded-full object-cover shrink-0" alt="">
+              <div class="flex-1 min-w-0">
+                <h4 class="text-sm font-bold text-gray-900 leading-snug">生命律动：从森林到深海的万物生息</h4>
+                <p class="text-xs text-gray-500 mt-1">自然频道 · 122万次播放 · 3天前</p>
+              </div>
+              <button class="shrink-0 p-1 text-gray-400" onclick="event.stopPropagation()">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 热门页 ========== -->
+    <section id="page-trending" class="page pb-24">
+      <header class="sticky top-0 z-20 bg-white px-4 pt-3 pb-3 flex items-center justify-between">
+        <h1 class="text-xl font-bold text-gray-900">热门视频</h1>
+        <button class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600" aria-label="筛选">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        </button>
+      </header>
+
+      <div class="px-4 space-y-5">
+        <div class="flex gap-2 overflow-x-auto hide-scrollbar">
+          <button class="pill active shrink-0">今日</button>
+          <button class="pill shrink-0">本周</button>
+          <button class="pill shrink-0">月度</button>
+          <button class="pill shrink-0">纪录片</button>
+          <button class="pill shrink-0">科技</button>
+          <button class="pill shrink-0">游戏</button>
+        </div>
+
+        <!-- TOP 1 Hero -->
+        <div class="hero-card relative rounded-2xl overflow-hidden h-48 cursor-pointer" data-play="trending-top1">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&h=500&fit=crop" alt="环球极光之旅" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30"></div>
+          <span class="absolute top-3 left-3 bg-primary text-white text-xs font-bold px-2.5 py-1 rounded-md flex items-center gap-1">
+            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8v12H3z"/></svg>
+            TOP 1
+          </span>
+          <div class="absolute bottom-0 left-0 right-0 p-4">
+            <h2 class="text-white font-bold text-base leading-snug mb-2">【4K沉浸式】环球极光之旅：跨越三千公里的极致浪漫</h2>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=40&h=40&fit=crop&crop=face" class="w-6 h-6 rounded-full object-cover" alt="">
+                <span class="text-white/90 text-xs">极地探索者</span>
+              </div>
+              <div class="flex items-center gap-3 text-white/80 text-xs">
+                <span class="flex items-center gap-0.5"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>280.5万</span>
+                <span class="flex items-center gap-0.5 text-orange-400"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 23c-1.1 0-2-.9-2-2h4c0 1.1-.9 2-2 2zm6-6H6l1.5-4.5C8.5 10 10 8 12 8s3.5 2 4.5 4.5L18 17z"/></svg>98.5w</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 实时飙升榜 -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-1 h-4 bg-primary rounded-full"></span>
+              <h3 class="text-base font-bold text-gray-900">实时飙升榜</h3>
+            </div>
+            <a href="#" class="text-xs text-gray-400">查看全部 &gt;</a>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <article class="video-card cursor-pointer" data-play="rising-1">
+              <div class="thumb-wrap rounded-xl overflow-hidden relative aspect-[3/4]">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=520&fit=crop" alt="赛博朋克 2077" class="w-full h-full object-cover">
+                <span class="view-badge">42.1w</span>
+                <span class="duration-badge">08:20</span>
+              </div>
+              <h4 class="text-sm font-semibold text-gray-900 mt-2 line-clamp-2">赛博朋克 2077：幻影自由深度测评</h4>
+              <div class="flex items-center gap-1.5 mt-1">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" class="w-5 h-5 rounded-full object-cover" alt="">
+                <span class="text-xs text-gray-500">游戏鉴赏</span>
+                <span class="text-xs text-gray-400 ml-auto flex items-center gap-0.5"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>15.2万</span>
+              </div>
+            </article>
+            <article class="video-card cursor-pointer" data-play="rising-2">
+              <div class="thumb-wrap rounded-xl overflow-hidden relative aspect-[3/4]">
+                <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=400&h=520&fit=crop" alt="极简主义生活方式" class="w-full h-full object-cover">
+                <span class="view-badge">38.5w</span>
+                <span class="duration-badge">15:10</span>
+              </div>
+              <h4 class="text-sm font-semibold text-gray-900 mt-2 line-clamp-2">极简主义生活方式：断舍离的艺术</h4>
+              <div class="flex items-center gap-1.5 mt-1">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=40&h=40&fit=crop&crop=face" class="w-5 h-5 rounded-full object-cover" alt="">
+                <span class="text-xs text-gray-500">简单生活</span>
+                <span class="text-xs text-gray-400 ml-auto flex items-center gap-0.5"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>12.8万</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 本周口碑最佳 -->
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-1 h-4 bg-emerald-500 rounded-full"></span>
+            <h3 class="text-base font-bold text-gray-900">本周口碑最佳</h3>
+          </div>
+          <div class="space-y-3">
+            <article class="rank-card flex gap-3 cursor-pointer" data-play="rank-5">
+              <div class="relative w-28 h-20 shrink-0 rounded-xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=200&h=150&fit=crop" class="w-full h-full object-cover" alt="">
+                <span class="rank-num">5</span>
+              </div>
+              <div class="flex-1 flex flex-col justify-between py-0.5">
+                <h4 class="text-sm font-semibold text-gray-900 line-clamp-2 leading-snug">深度对话：如何在快节奏时代保持深度思考的能力</h4>
+                <div class="flex items-center gap-3 text-xs text-gray-400">
+                  <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>8.2k 推荐</span>
+                  <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>12:00</span>
+                </div>
+              </div>
+            </article>
+            <article class="rank-card flex gap-3 cursor-pointer" data-play="rank-6">
+              <div class="relative w-28 h-20 shrink-0 rounded-xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=200&h=150&fit=crop" class="w-full h-full object-cover" alt="">
+                <span class="rank-num">6</span>
+              </div>
+              <div class="flex-1 flex flex-col justify-between py-0.5">
+                <h4 class="text-sm font-semibold text-gray-900 line-clamp-2 leading-snug">宇宙探索：韦伯望远镜揭示的宇宙起源秘密</h4>
+                <div class="flex items-center gap-3 text-xs text-gray-400">
+                  <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>7.5k 推荐</span>
+                  <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>18:30</span>
+                </div>
+              </div>
+            </article>
+            <article class="rank-card flex gap-3 cursor-pointer" data-play="rank-7">
+              <div class="relative w-28 h-20 shrink-0 rounded-xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&h=150&fit=crop" class="w-full h-full object-cover" alt="">
+                <span class="rank-num">7</span>
+              </div>
+              <div class="flex-1 flex flex-col justify-between py-0.5">
+                <h4 class="text-sm font-semibold text-gray-900 line-clamp-2 leading-snug">编程艺术：从零开始构建你的第一个 AI 应用</h4>
+                <div class="flex items-center gap-3 text-xs text-gray-400">
+                  <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>6.9k 推荐</span>
+                  <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>25:45</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 分类页 ========== -->
+    <section id="page-categories" class="page pb-24">
+      <header class="sticky top-0 z-20 bg-white px-4 pt-3 pb-3 flex items-center justify-between border-b border-gray-100">
+        <h1 class="text-xl font-bold text-gray-900">分类专区</h1>
+        <button class="p-1.5 text-gray-700" aria-label="搜索">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+      </header>
+
+      <div class="px-4 space-y-5 pt-4">
+        <!-- 精选主题 -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-gray-900">精选主题</h3>
+            <a href="#" class="text-sm text-primary font-medium">全部主题</a>
+          </div>
+          <div class="flex gap-3 overflow-x-auto hide-scrollbar pb-1">
+            <div class="theme-card shrink-0 w-44 h-52 rounded-2xl overflow-hidden relative cursor-pointer" data-play="theme-1">
+              <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=520&fit=crop" class="w-full h-full object-cover" alt="">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+              <span class="absolute top-3 left-3 bg-primary text-white text-xs font-medium px-2 py-0.5 rounded-md">精选</span>
+              <p class="absolute bottom-12 left-3 right-3 text-white font-bold text-sm leading-snug">奥斯卡获奖佳作</p>
+              <button class="absolute bottom-3 right-3 w-9 h-9 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+            <div class="theme-card shrink-0 w-44 h-52 rounded-2xl overflow-hidden relative cursor-pointer" data-play="theme-2">
+              <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=520&fit=crop" class="w-full h-full object-cover" alt="">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+              <span class="absolute top-3 left-3 bg-primary text-white text-xs font-medium px-2 py-0.5 rounded-md">热门</span>
+              <p class="absolute bottom-12 left-3 right-3 text-white font-bold text-sm leading-snug">周末超燃动作片</p>
+              <button class="absolute bottom-3 right-3 w-9 h-9 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 快速筛选 -->
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+            <h3 class="text-base font-bold text-gray-900">快速筛选</h3>
+          </div>
+          <div class="flex gap-2 overflow-x-auto hide-scrollbar">
+            <button class="pill active shrink-0">全部</button>
+            <button class="pill shrink-0">最新上线</button>
+            <button class="pill shrink-0">高分好评</button>
+            <button class="pill shrink-0">北美同步</button>
+            <button class="pill shrink-0">亚洲精选</button>
+          </div>
+        </div>
+
+        <!-- 全部分类 -->
+        <div>
+          <h3 class="text-base font-bold text-gray-900">全部分类</h3>
+          <p class="text-xs text-gray-400 mt-1 mb-3">发现 LuxStream 的海量精彩内容</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="cat-card rounded-2xl p-4 h-28 flex flex-col justify-center items-center text-white cursor-pointer" style="background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);">
+              <svg class="w-7 h-7 mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg>
+              <span class="font-bold text-sm">电影</span>
+              <span class="text-xs text-white/60 mt-0.5">动作 / 喜剧 / 科幻</span>
+            </div>
+            <div class="cat-card rounded-2xl p-4 h-28 flex flex-col justify-center items-center text-white cursor-pointer" style="background: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%);">
+              <svg class="w-7 h-7 mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <span class="font-bold text-sm">电视剧</span>
+              <span class="text-xs text-white/60 mt-0.5">国产 / 美剧 / 韩剧</span>
+            </div>
+            <div class="cat-card rounded-2xl p-4 h-28 flex flex-col justify-center items-center text-white cursor-pointer" style="background: linear-gradient(135deg, #831843 0%, #500724 100%);">
+              <svg class="w-7 h-7 mb-2 opacity-90" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              <span class="font-bold text-sm">短剧</span>
+              <span class="text-xs text-white/60 mt-0.5">都市 / 恋爱 / 悬疑</span>
+            </div>
+            <div class="cat-card rounded-2xl p-4 h-28 flex flex-col justify-center items-center text-white cursor-pointer" style="background: linear-gradient(135deg, #065f46 0%, #064e3b 100%);">
+              <svg class="w-7 h-7 mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg>
+              <span class="font-bold text-sm">动漫</span>
+              <span class="text-xs text-white/60 mt-0.5">热血 / 治愈 / 国漫</span>
+            </div>
+            <div class="cat-card rounded-2xl p-4 h-28 flex flex-col justify-center items-center text-white cursor-pointer" style="background: linear-gradient(135deg, #92400e 0%, #78350f 100%);">
+              <svg class="w-7 h-7 mb-2 opacity-90" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span class="font-bold text-sm">综艺</span>
+              <span class="text-xs text-white/60 mt-0.5">真人秀 / 脱口秀</span>
+            </div>
+            <div class="cat-card rounded-2xl p-4 h-28 flex flex-col justify-center items-center text-white cursor-pointer" style="background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);">
+              <svg class="w-7 h-7 mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span class="font-bold text-sm">纪录片</span>
+              <span class="text-xs text-white/60 mt-0.5">自然 / 历史 / 人文</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 会员 Banner -->
+        <div class="member-banner rounded-2xl p-5 relative overflow-hidden">
+          <div class="relative z-10">
+            <h3 class="text-primary font-bold text-base">开通年度会员</h3>
+            <p class="text-xs text-gray-600 mt-1.5 leading-relaxed max-w-[220px]">解锁全站 4K HDR 画质，沉浸感视听体验。</p>
+            <button class="mt-3 bg-primary text-white text-sm font-semibold px-5 py-2 rounded-xl">立即升级</button>
+          </div>
+          <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-20 h-20 text-primary/10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 播放页（暗黑模式） ========== -->
+    <section id="page-player" class="page player-page pb-20">
+      <header class="sticky top-0 z-30 bg-black px-4 pt-3 pb-3 flex items-center justify-between">
+        <button id="btn-back" class="p-1 text-white" aria-label="返回">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <span class="text-white font-medium text-sm">正在播放</span>
+        <div class="flex items-center gap-3">
+          <button class="text-white p-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg></button>
+          <button class="text-white p-1"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+        </div>
+      </header>
+
+      <!-- Video Player -->
+      <div class="player-area relative bg-black aspect-video">
+        <video id="main-video" class="w-full h-full object-cover" poster="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=800&h=450&fit=crop" playsinline>
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+        </video>
+        <div id="player-overlay" class="absolute inset-0 flex flex-col justify-between p-4 bg-black/30">
+          <div class="flex justify-end">
+            <span class="bg-black/50 text-white text-xs px-2 py-1 rounded-md backdrop-blur">4K 高清</span>
+          </div>
+          <div class="flex-1 flex items-center justify-center">
+            <button id="btn-play-pause" class="w-16 h-16 bg-primary/90 rounded-full flex items-center justify-center shadow-lg">
+              <svg id="icon-play" class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="icon-pause" class="w-8 h-8 text-white hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg>
+            </button>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span id="time-current" class="text-white text-xs">04:20</span>
+              <div class="flex-1 h-1 bg-white/30 rounded-full relative cursor-pointer" id="progress-bar">
+                <div class="absolute left-0 top-0 h-full bg-primary rounded-full" id="progress-fill" style="width:18%"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow" id="progress-thumb" style="left:18%"></div>
+              </div>
+              <span id="time-total" class="text-white text-xs">24:15</span>
+            </div>
+            <div class="flex items-center justify-between text-white">
+              <div class="flex items-center gap-4">
+                <button id="btn-mini-pause"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg></button>
+                <button><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+              </div>
+              <button><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 pt-4 space-y-4">
+        <div>
+          <h1 id="player-title" class="text-white font-bold text-base leading-snug">赛博朋克 2077：幻影自由 - 全程 4K 极限画质沉浸式体验报告</h1>
+          <p class="text-gray-400 text-xs mt-2">128.5万次观看 · 1小时前</p>
+          <span class="inline-block mt-2 bg-primary/20 text-primary text-xs font-medium px-2.5 py-1 rounded-md">游戏攻略</span>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="flex justify-around py-2">
+          <button class="action-btn">
+            <div class="action-icon"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></div>
+            <span>1.2w</span>
+          </button>
+          <button class="action-btn">
+            <div class="action-icon"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <span>458</span>
+          </button>
+          <button class="action-btn">
+            <div class="action-icon"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+            <span>收藏</span>
+          </button>
+          <button class="action-btn">
+            <div class="action-icon"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
+            <span>下载</span>
+          </button>
+        </div>
+
+        <!-- Creator -->
+        <div class="creator-card rounded-2xl p-3 flex items-center gap-3">
+          <div class="relative shrink-0">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover" alt="">
+            <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-gray-900"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-white font-semibold text-sm">LuxGamer 专业测评</p>
+            <p class="text-gray-400 text-xs">85.6万 订阅者</p>
+          </div>
+          <button class="shrink-0 bg-primary text-white text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            订阅
+          </button>
+        </div>
+
+        <!-- Comments -->
+        <div class="comment-card rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-white font-bold text-sm">精彩评论</h3>
+            <a href="#" class="text-primary text-xs font-medium">查看全部</a>
+          </div>
+          <div class="flex gap-3">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&h=60&fit=crop&crop=face" class="w-8 h-8 rounded-full object-cover shrink-0" alt="">
+            <div>
+              <p class="text-gray-300 text-sm leading-relaxed">这画质真的绝了，LuxStream 果然是目前移动端最流畅的播放平台！</p>
+              <div class="flex items-center gap-3 mt-2 text-xs text-gray-500">
+                <span>10分钟前</span>
+                <span class="flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>12</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 为您推荐 -->
+        <div>
+          <h3 class="text-white font-bold text-sm mb-3">为您推荐</h3>
+          <div class="space-y-3">
+            <article class="player-rec flex gap-3 cursor-pointer" data-play="rec-1">
+              <div class="relative w-36 h-20 shrink-0 rounded-xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=300&h=180&fit=crop" class="w-full h-full object-cover" alt="">
+                <span class="duration-badge text-[10px]">15:40</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="text-white text-sm font-medium line-clamp-2 leading-snug">2024年最值得期待的十大科幻电影</h4>
+                <p class="text-gray-500 text-xs mt-1">电影实验室</p>
+                <p class="text-gray-500 text-xs">45万 次观看</p>
+              </div>
+            </article>
+            <article class="player-rec flex gap-3 cursor-pointer" data-play="rec-2">
+              <div class="relative w-36 h-20 shrink-0 rounded-xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=300&h=180&fit=crop" class="w-full h-full object-cover" alt="">
+                <span class="duration-badge text-[10px]">08:22</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="text-white text-sm font-medium line-clamp-2 leading-snug">极简生活：如何在繁杂世界中找到内心平静</h4>
+                <p class="text-gray-500 text-xs mt-1">生活家艾力</p>
+                <p class="text-gray-500 text-xs">12万 次观看</p>
+              </div>
+            </article>
+            <article class="player-rec flex gap-3 cursor-pointer" data-play="rec-3">
+              <div class="relative w-36 h-20 shrink-0 rounded-xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=300&h=180&fit=crop" class="w-full h-full object-cover" alt="">
+                <span class="duration-badge text-[10px]">05:30</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="text-white text-sm font-medium line-clamp-2 leading-snug">4K 延时摄影：喜马拉雅山的星空</h4>
+                <p class="text-gray-500 text-xs mt-1">地球之窗</p>
+                <p class="text-gray-500 text-xs">89万 次观看</p>
+              </div>
+            </article>
+            <article class="player-rec flex gap-3 cursor-pointer" data-play="rec-4">
+              <div class="relative w-36 h-20 shrink-0 rounded-xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=300&h=180&fit=crop" class="w-full h-full object-cover" alt="">
+                <span class="duration-badge text-[10px]">12:15</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="text-white text-sm font-medium line-clamp-2 leading-snug">未来科技：量子计算机将如何改变世界</h4>
+                <p class="text-gray-500 text-xs mt-1">科技前线</p>
+                <p class="text-gray-500 text-xs">32万 次观看</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Player bottom bar -->
+      <div class="player-bottom-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-gray-900 px-4 py-3 flex items-center gap-3 z-40">
+        <input type="text" placeholder="发条弹幕参与讨论..." class="flex-1 bg-gray-800 text-white text-sm px-4 py-2.5 rounded-full placeholder-gray-500 outline-none border-none">
+        <button class="relative text-gray-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="absolute -top-1 -right-1 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">24</span>
+        </button>
+        <button class="text-gray-400"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ========== 个人中心 ========== -->
+    <section id="page-profile" class="page pb-24 profile-page">
+      <header class="profile-header px-4 pt-3 pb-4 flex items-center justify-between">
+        <h1 class="text-xl font-bold text-gray-900">我的</h1>
+        <button class="p-1.5 text-gray-600" aria-label="设置">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </header>
+
+      <div class="px-4 space-y-4">
+        <!-- User info -->
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face" class="w-16 h-16 rounded-full object-cover ring-4 ring-white shadow" alt="">
+            <span class="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-bold text-gray-900">Alex Rivers</h2>
+              <span class="badge-diamond text-[10px] font-semibold px-2 py-0.5 rounded-full">钻石会员</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-1">ID: 88492015 · 极简主义生活家</p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-card bg-white rounded-2xl shadow-sm flex py-4">
+          <div class="flex-1 text-center">
+            <p class="text-lg font-bold text-gray-900">128</p>
+            <p class="text-xs text-gray-400 mt-0.5">关注</p>
+          </div>
+          <div class="w-px bg-gray-100"></div>
+          <div class="flex-1 text-center">
+            <p class="text-lg font-bold text-gray-900">3.5k</p>
+            <p class="text-xs text-gray-400 mt-0.5">粉丝</p>
+          </div>
+          <div class="w-px bg-gray-100"></div>
+          <div class="flex-1 text-center">
+            <p class="text-lg font-bold text-gray-900">12k</p>
+            <p class="text-xs text-gray-400 mt-0.5">获赞</p>
+          </div>
+        </div>
+
+        <!-- Quick access -->
+        <div class="bg-white rounded-2xl shadow-sm p-4 grid grid-cols-4 gap-2">
+          <button class="quick-item">
+            <div class="quick-icon bg-blue-50 text-primary"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <span>观看历史</span>
+          </button>
+          <button class="quick-item relative">
+            <div class="quick-icon bg-purple-50 text-purple-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+            <span class="notify-badge">12</span>
+            <span>我的收藏</span>
+          </button>
+          <button class="quick-item">
+            <div class="quick-icon bg-orange-50 text-orange-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <span>订阅管理</span>
+          </button>
+          <button class="quick-item">
+            <div class="quick-icon bg-emerald-50 text-emerald-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
+            <span>离线下载</span>
+          </button>
+        </div>
+
+        <!-- 我的资产与服务 -->
+        <div>
+          <p class="text-xs text-gray-400 mb-2 px-1">我的资产与服务</p>
+          <div class="menu-card bg-white rounded-2xl shadow-sm overflow-hidden">
+            <a href="#" class="menu-row">
+              <div class="menu-icon bg-gray-50"><svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 12h.01"/></svg></div>
+              <span class="flex-1 text-sm text-gray-800">我的钱包</span>
+              <span class="text-sm text-gray-400">¥ 1,240.00</span>
+              <svg class="w-4 h-4 text-gray-300 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </a>
+            <a href="#" class="menu-row">
+              <div class="menu-icon bg-gray-50"><svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg></div>
+              <span class="flex-1 text-sm text-gray-800">会员中心</span>
+              <span class="text-sm text-gray-400">2025-12-24 到期</span>
+              <svg class="w-4 h-4 text-gray-300 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </a>
+            <a href="#" class="menu-row border-none">
+              <div class="menu-icon bg-gray-50"><svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+              <span class="flex-1 text-sm text-gray-800">通知中心</span>
+              <span class="text-sm text-gray-400">3 条未读</span>
+              <svg class="w-4 h-4 text-gray-300 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 帮助与系统 -->
+        <div>
+          <p class="text-xs text-gray-400 mb-2 px-1">帮助与系统</p>
+          <div class="menu-card bg-white rounded-2xl shadow-sm overflow-hidden">
+            <a href="#" class="menu-row">
+              <div class="menu-icon bg-gray-50"><svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <span class="flex-1 text-sm text-gray-800">反馈与建议</span>
+              <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </a>
+            <a href="#" class="menu-row">
+              <div class="menu-icon bg-gray-50"><svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg></div>
+              <span class="flex-1 text-sm text-gray-800">帮助中心</span>
+              <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </a>
+            <a href="#" class="menu-row">
+              <div class="menu-icon bg-gray-50"><svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <span class="flex-1 text-sm text-gray-800">隐私与安全</span>
+              <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </a>
+            <a href="#" class="menu-row border-none" id="btn-logout">
+              <div class="menu-icon bg-red-50"><svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></div>
+              <span class="flex-1 text-sm text-red-500">退出登录</span>
+              <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 底部 Tab 栏 ========== -->
+    <nav id="bottom-nav" class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-gray-100 z-50">
+      <div class="flex items-center justify-around py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+        <button class="tab-btn active" data-tab="home">
+          <svg class="tab-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="tab-label" data-label-home="精选" data-label-other="首页">精选</span>
+        </button>
+        <button class="tab-btn" data-tab="trending">
+          <svg class="tab-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span class="tab-label">热门</span>
+        </button>
+        <button class="tab-btn" data-tab="categories">
+          <svg class="tab-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="tab-label">分类</span>
+        </button>
+        <button class="tab-btn" data-tab="profile">
+          <svg class="tab-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="tab-label">我的</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
